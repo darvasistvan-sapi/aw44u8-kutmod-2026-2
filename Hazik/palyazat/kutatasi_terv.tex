@@ -1,0 +1,188 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\geometry{
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm
+}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.35em}
+\setlist[itemize]{leftmargin=1.5cm, itemsep=0.25em}
+\setlist[enumerate]{leftmargin=1.5cm, itemsep=0.5em}
+
+\title{\textbf{Kutatási terv}\\[0.5em]
+\large A Quicksort és Mergesort rendezési algoritmusok empirikus teljesítményvizsgálata, memóriaigényének elemzése és párhuzamosítási lehetőségeinek kutatása}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Bevezető}
+
+A rendezési algoritmusok a számítástudomány alapvető algoritmusai közé tartoznak, amelyek számos informatikai alkalmazásban, többek között adatfeldolgozó rendszerekben, adatbázisokban és nagy teljesítményű számítási környezetekben is meghatározó szerepet töltenek be. A hatékony rendezési eljárások fejlesztése és optimalizálása ezért nemcsak elméleti, hanem gyakorlati szempontból is fontos kutatási terület.
+
+A klasszikus oszd meg és uralkodj (divide-and-conquer) megközelítést alkalmazó algoritmusok közül kiemelkedik a Quicksort és a Mergesort. Mindkét algoritmus átlagos időbonyolultsága $O(n \log n)$, ugyanakkor működésük, memóriaigényük és gyakorlati teljesítményük jelentősen eltérhet. A Mergesort stabil rendezést biztosít, és legrosszabb esetben is $O(n \log n)$ időbonyolultsággal rendelkezik, azonban működéséhez lineáris többletmemória szükséges. A Quicksort ezzel szemben jellemzően helyben rendez, memóriaigénye alacsonyabb, ugyanakkor kedvezőtlen pivotválasztás esetén a futási ideje akár $O(n^2)$ is lehet.
+
+A két algoritmus gyakorlati teljesítményének összehasonlítása régóta vizsgált kutatási probléma. Bár az algoritmusok elméleti tulajdonságai jól ismertek, a tényleges futási időt számos további tényező befolyásolja. Ilyen például az implementáció módja, a bemeneti adatok mérete és eloszlása, a memóriahasználat, valamint a rendelkezésre álló számítási erőforrások.
+
+A kutatás során a két algoritmus teljesítményét különböző méretű és sorrendű adathalmazokon kívánom összehasonlítani. A vizsgálat kiterjed a véletlenszerű, rendezett, fordítottan rendezett, valamint kevés különböző értéket tartalmazó bemenetek feldolgozására. A futási idő mellett elemzem az algoritmusok memóriaigényét is.
+
+A kutatás további fontos területe a párhuzamos rendezési algoritmusok vizsgálata. A többmagos processzorok elterjedésével egyre nagyobb jelentősége van annak, hogy az algoritmusok mennyire képesek kihasználni a rendelkezésre álló párhuzamos számítási kapacitást. Ennek érdekében a Quicksort és Mergesort párhuzamosított változatainak teljesítményét is vizsgálom, különös tekintettel a munkafolyamatok számának növelésével elérhető gyorsulásra.
+
+\section{Célkitűzés}
+
+A kutatás elsődleges célja a Quicksort és Mergesort rendezési algoritmusok gyakorlati teljesítményének összehasonlítása, valamint az algoritmusok működéséből és implementációjából adódó teljesítménykülönbségek feltárása.
+
+A kutatás során az alábbi konkrét célkitűzéseket kívánom megvalósítani:
+
+\begin{enumerate}
+    \item \textbf{A futási idő összehasonlítása különböző bemeneti adatokon}
+
+    Megvizsgálom, hogy a két algoritmus milyen teljesítményt nyújt különböző méretű és tulajdonságú adathalmazok rendezése során. A tesztelés kiterjed véletlenszerű, növekvő sorrendbe rendezett, csökkenő sorrendbe rendezett, valamint kevés különböző értéket tartalmazó adatokra. Célom annak meghatározása, hogy milyen bemeneti feltételek mellett melyik algoritmus bizonyul hatékonyabbnak.
+
+    \item \textbf{A memóriahasználat és a stabilitás vizsgálata}
+
+    Összehasonlítom a két algoritmus végrehajtása során jelentkező többletmemória-igényt. Megvizsgálom, hogy az adathalmaz méretének növekedése milyen hatással van a memóriafelhasználásra. Emellett tesztekkel ellenőrzöm a rendezési algoritmusok stabilitását, vagyis azt, hogy az azonos rendezési kulccsal rendelkező elemek megőrzik-e eredeti egymáshoz viszonyított sorrendjüket.
+
+    \item \textbf{A párhuzamosított algoritmusok teljesítményének elemzése}
+
+    A kutatás részeként elkészítem és megvizsgálom a Quicksort és Mergesort párhuzamosított változatait. Elemzem, hogy a munkafolyamatok számának növelése milyen mértékű gyorsulást eredményez, valamint milyen korlátok jelentkeznek a párhuzamos végrehajtás során. Külön figyelmet fordítok a párhuzamosításból eredő többletköltségekre, például az adatok munkafolyamatok közötti továbbítására és a feladatok elosztására.
+
+    \item \textbf{Megbízható és reprodukálható mérési módszertan kialakítása}
+
+    Célom olyan benchmark-környezet kialakítása, amely lehetővé teszi az algoritmusok objektív és megismételhető összehasonlítását. Ennek érdekében előre meghatározott módon előállított bemeneti adatokkal, többször megismételt mérésekkel és egységes mérési eljárással dolgozom. Az eredményeket statisztikai módszerekkel, különösen medián és interkvartilis terjedelem segítségével értékelem.
+\end{enumerate}
+
+A kutatás központi kérdése, hogy a Quicksort és Mergesort algoritmusok közötti gyakorlati teljesítménykülönbségek hogyan alakulnak a bemeneti adatok tulajdonságainak és méretének függvényében, valamint milyen mértékű teljesítményjavulás érhető el párhuzamos végrehajtással.
+
+\section{Kutatási eredmények ismertetésének tervei}
+
+A kutatási eredményeket bemutatom az ELTE Egyetemi Kutatói Ösztöndíj Program konferenciáján, valamint egy intézményen kívüli hazai vagy nemzetközi szakmai konferencián. A bemutatók során különös hangsúlyt fektetek a különböző bemeneti adatokon mért teljesítménykülönbségekre, a memóriahasználatra és a párhuzamos végrehajtás során tapasztalt gyorsulásra.
+
+A kutatás során elkészített benchmark-programokat, a mérési adatokat és az eredményeket szemléltető ábrákat dokumentált formában is hozzáférhetővé teszem, elősegítve ezzel az eredmények reprodukálhatóságát és további kutatásokban történő felhasználását.
+
+\section{Kutatási terv feladat- és ütemterv}
+
+A kutatási program megvalósítását tíz hónapos időtartamra tervezem. A feladatok egymásra épülnek, ugyanakkor az egyes mérési és elemzési szakaszok szükség esetén párhuzamosan is végezhetők.
+
+\subsection*{1--2. hónap: Szakirodalmi feldolgozás és kutatási módszertan kialakítása}
+\begin{itemize}
+    \item A Quicksort és Mergesort algoritmusokkal kapcsolatos releváns szakirodalom feldolgozása.
+    \item Az algoritmusok működésének és elméleti tulajdonságainak részletes áttekintése.
+    \item A benchmark-környezet és a kísérleti konfigurációk megtervezése.
+\end{itemize}
+
+\subsection*{3--4. hónap: A szekvenciális algoritmusok implementálása és tesztelése}
+\begin{itemize}
+    \item A Quicksort és Mergesort algoritmusok implementálása Python programozási nyelven.
+    \item Különböző méretű és tulajdonságú tesztadatok előállítása.
+    \item A futási idők összehasonlítása a különböző bemeneti adatokon.
+    \item A mérések megismétlése és az eredmények statisztikai feldolgozása.
+\end{itemize}
+
+\subsection*{5--6. hónap: Memóriahasználat és stabilitás vizsgálata, párhuzamos implementációk elkészítése}
+\begin{itemize}
+    \item A két algoritmus többletmemória-igényének mérése.
+    \item A rendezési stabilitás tesztelése.
+    \item A párhuzamos Quicksort és Mergesort implementációk elkészítése.
+    \item A párhuzamos végrehajtás során felmerülő többletköltségek vizsgálata.
+\end{itemize}
+
+\subsection*{7--8. hónap: A párhuzamos algoritmusok teljesítményvizsgálata és az eredmények értékelése}
+\begin{itemize}
+    \item A gyorsulás és a párhuzamos végrehajtás hatékonyságának elemzése.
+    \item A szekvenciális és párhuzamos implementációk összehasonlítása.
+    \item A mérési eredmények összesítése, vizualizációja és értékelése.
+\end{itemize}
+
+\subsection*{9--10. hónap: Tudományos dokumentáció és eredmények bemutatása}
+\begin{itemize}
+    \item A kutatási eredményeket bemutató konferencia-előadás elkészítése.
+    \item Részvétel az ELTE EKÖP-konferencián és egy külső szakmai rendezvényen.
+    \item A benchmark-kódok és a mérési eredmények dokumentálása és közzététele.
+    \item A tudománynépszerűsítő anyag elkészítése és publikálása.
+\end{itemize}
+
+\section{Vállalások}
+
+A kutatási időszak során az alábbi szakmai és tudományos vállalásokat kívánom teljesíteni:
+
+\begin{itemize}
+    \item Aktívan részt veszek az ELTE megfelelő tanszékének, intézetének vagy kutatócsoportjának kutatási tevékenységében, témavezetői felügyelet mellett.
+    \item Részt veszek az ELTE EKÖP-konferencián, ahol ismertetem a kutatás eredményeit.
+    \item A kutatás eredményeit egy intézményen kívüli hazai vagy nemzetközi szakmai konferencián is bemutatom.
+    \item Elkészítek és nyilvánosan közzéteszek legalább egy tudománynépszerűsítő produktumot, amely bemutatja a rendezési algoritmusok működését, teljesítménykülönbségeit és gyakorlati jelentőségét.
+    \item A kutatás során létrehozott programkódokat, mérési adatokat és dokumentációt az Egyetem számára hozzáférhetővé teszem.
+\end{itemize}
+
+\section{A kutatási program társadalmi hasznosulásának lehetőségei}
+
+A kutatás eredményei hozzájárulhatnak annak megértéséhez, hogy milyen körülmények között érdemes az egyes rendezési algoritmusokat alkalmazni, illetve milyen teljesítménybeli különbségek várhatók a különböző bemeneti adatok és adathalmazméretek esetén.
+
+A futási idő és a memóriahasználat összehasonlítása gyakorlati segítséget nyújthat a szoftverfejlesztők számára az algoritmusválasztásban. A párhuzamosított változatok vizsgálata pedig hozzájárulhat a többmagos processzorok hatékonyabb kihasználásához és a nagyobb adatmennyiségek gyorsabb feldolgozásához.
+
+A kutatás további hasznosulási lehetősége a reprodukálható benchmark-környezet és a hozzá tartozó mérési adatok közzététele. Ezek oktatási célokra is felhasználhatók, mivel gyakorlati példákon keresztül szemléltetik az algoritmusok elméleti tulajdonságai és valós teljesítménye közötti kapcsolatot.
+
+A kutatás eredményeinek közérthető bemutatása elősegítheti az algoritmikus gondolkodás és a teljesítményorientált programozás iránti érdeklődés növelését az informatikát tanuló hallgatók és a középiskolai diákok körében.
+
+\section{Összegzés}
+
+A tervezett kutatás a Quicksort és Mergesort rendezési algoritmusok gyakorlati teljesítményének átfogó vizsgálatára irányul. A kutatás során különböző méretű és tulajdonságú bemeneti adatokon hasonlítom össze a két algoritmus futási idejét, memóriahasználatát és stabilitását.
+
+A vizsgálat másik fontos területe a párhuzamosított algoritmusok elemzése, amelynek keretében azt kívánom feltárni, hogy a több munkafolyamat alkalmazása milyen mértékű gyorsulást eredményez, és milyen tényezők korlátozzák a párhuzamos végrehajtás hatékonyságát.
+
+A kutatási program várható eredménye egy részletesen dokumentált és reprodukálható mérési környezet, valamint a két algoritmus gyakorlati alkalmazásához kapcsolódó, empirikus eredményekkel alátámasztott következtetések. A kutatás eredményeit TDK-dolgozat, konferencia-előadások és nyilvánosan hozzáférhető szakmai anyagok formájában kívánom bemutatni.
+
+\section{Fontosabb irodalomjegyzék}
+
+\begin{thebibliography}{99}
+
+\bibitem{hoare1962}
+C. A. R. Hoare, ``Quicksort,'' \textit{The Computer Journal}, vol. 5, no. 1, pp. 10--16, 1962.
+
+\bibitem{knuth1998}
+D. E. Knuth, \textit{The Art of Computer Programming, Vol. 3: Sorting and Searching}. Reading, MA, USA: Addison-Wesley, 2nd ed., 1998.
+
+\bibitem{taiwo2020}
+O. E. Taiwo, A. O. Christianah, A. N. Oluwatobi, K. A. Aderonke, and A. J. Kehinde, ``Comparative study of two divide and conquer sorting algorithms: Quicksort and mergesort,'' \textit{Procedia Computer Science}, vol. 171, pp. 2532--2540, 2020.
+
+\bibitem{sedgwick1978}
+R. Sedgewick, ``Implementing Quicksort programs,'' \textit{Communications of the ACM}, vol. 21, no. 10, pp. 847--857, 1978.
+
+\bibitem{bentley1993}
+J. L. Bentley and M. D. McIlroy, ``Engineering a sort function,'' \textit{Software: Practice and Experience}, vol. 23, no. 11, pp. 1249--1265, 1993.
+
+\bibitem{dijkstra1976}
+E. W. Dijkstra, \textit{A Discipline of Programming}. Englewood Cliffs, NJ, USA: Prentice-Hall, 1976.
+
+\bibitem{lamarca1999}
+A. LaMarca and R. E. Ladner, ``The influence of caches on the performance of sorting,'' \textit{Journal of Algorithms}, vol. 31, no. 1, pp. 66--104, 1999.
+
+\bibitem{alkharabsheh2013}
+K. S. Al-Kharabsheh, I. M. AlTurani, A. M. I. AlTurani, and N. I. Zanoon, ``Review on sorting algorithms: A comparative study,'' \textit{International Journal of Computer Science and Security}, vol. 7, no. 3, pp. 120--126, 2013.
+
+\bibitem{frazer1970}
+W. D. Frazer and A. C. McKellar, ``Samplesort: A sampling approach to minimal storage tree sorting,'' \textit{Journal of the ACM}, vol. 17, no. 3, pp. 496--507, 1970.
+
+\bibitem{amdahl1967}
+G. M. Amdahl, ``Validity of the single processor approach to achieving large scale computing capabilities,'' in \textit{Proc. AFIPS Spring Joint Computer Conf.}, pp. 483--485, 1967.
+
+\bibitem{hoefler2015}
+T. Hoefler and R. Belli, ``Scientific benchmarking of parallel computing systems: Twelve ways to tell the masses when reporting performance results,'' in \textit{Proc. Int. Conf. High Performance Computing, Networking, Storage and Analysis (SC'15)}, pp. 73:1--73:12, 2015.
+
+\end{thebibliography}
+
+\end{document}
